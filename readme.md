@@ -47,9 +47,9 @@ python app.py
 
 O servidor será iniciado na porta 5000.
 
-### Testar a rota
+### Testar as rotas
 
-Abra no navegador:
+Para verificar se o servidor está funcionando, abra no navegador:
 
 ```
 http://127.0.0.1:5000/
@@ -62,6 +62,14 @@ http://127.0.0.1:5000/fetch/233cc9cdf6fb4cfc48cc78a4bdc907d76
 ```
 
 O servidor deve retornar os dados da Pokefruit em JSON. Um código inexistente retorna HTTP 404.
+
+Para listar todas as Pokefruits cadastradas, acesse:
+
+```
+http://127.0.0.1:5000/pokefruits
+```
+
+Essa rota retorna uma lista JSON com todos os registros do arquivo `data.json`.
 
 ## 3. Executar o aplicativo
 
