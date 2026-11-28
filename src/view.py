@@ -98,6 +98,7 @@ def create_home_view(page, open_details):
                         if code:
                             status.value = "Código encontrado!"
                             page.update()
+                            state["running"] = False
                             await lookup_code(code)
                             return
 
@@ -113,7 +114,7 @@ def create_home_view(page, open_details):
             page.update()
 
     async def consult_manual_code(e):
-        await lookup_code(code_input.value.strip())
+        await lookup_code((code_input.value or "").strip())
 
     button.on_click = read_code
     manual_button.on_click = consult_manual_code
