@@ -1,24 +1,35 @@
 import flet as ft
-from view import MainScreen 
+import database
+from view import create_home_view, create_details_view
+
 
 def main(page: ft.Page):
-    counter =  ft.Text("0" ,  size=50 , data=0)
-    def increment_click(e: ft.Event[ft.FloatingActionButton])
-        counter.data += 1
-        counter.value = str(counter.data)
-      
-    page.floating_action_button = ft.FloatingActionButton(
-        icon=ft.icons.ADD, key="increment" , on_click=increment
-    )
-    page.add(
-        ft.Safe(
-            Eexpand=True,
-            content=ft.Container(
-                content=counter,
-                alignment=ft.alignment.CENTER,
-                ),
-            )
-    )
+    page.title = "PokefruitApp"
+    database.create_table()
+    selected = {"pokefruit": None}
+
+    def home():
+        page.views.clear()
+        page.views.append(create_home_view(page, open_details))
+        page.update()
+
+    def open_details(pokefruit):
+        selected["pokefruit"] = pokefruit
+        page.go("/detalhes")
+
+    def route_change(e):
+        if page.route == "/detalhes" and selected["pokefruit"] is not None:
+            page.views.clear()
+            page.views.append(create_home_view(page, open_details))
+            page.views.append(create_details_view(page, selected["pokefruit"]))
+            page.update()
+        else:
+            home()
+
+    page.on_route_change = route_change
+    page.on_view_pop = lambda e: page.go("/")
+    page.go("/")
+
 
 if __name__ == "__main__":
-   ft __
+    ft.run(main)
