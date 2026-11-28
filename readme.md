@@ -2,6 +2,11 @@
 
 Aplicativo desenvolvido em Flet para ler QR Codes de Pokefruits, consultar os dados no PokefruitServer e armazená-los localmente em SQLite.
 
+## Autores
+
+- Estevam Vigilato Matsuyama
+- Magno
+
 ## Estrutura
 
 - `src/main.py`: inicialização e navegação.
