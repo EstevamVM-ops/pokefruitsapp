@@ -1,0 +1,15 @@
+[
+    {
+        "id": 1,
+        "url_image": "https://picsum.photos/400/400",
+        "code": "233cc9cdf6fb4cfc48cc78a4bdc907d76",
+        "name": "Bananachu",
+        "type": ["Electric"],
+        "weight_g": 6000,
+        "height_cm": 400,
+        "weakness": ["Ground"],
+        "strength": [],
+        "evolution": null,
+        "voice": "https://fake.sound/banachu.ogg"
+    }
+]
