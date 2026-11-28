@@ -22,6 +22,16 @@ def index():
     return jsonify({"message": "PokefruitServer está funcionando."}), 200
 
 
+@app.get("/pokefruits")
+def list_pokefruits():
+    try:
+        pokefruits = load_database()
+    except (OSError, json.JSONDecodeError, ValueError):
+        return jsonify({"error": "Não foi possível carregar o banco de dados."}), 500
+
+    return jsonify(pokefruits), 200
+
+
 @app.get("/fetch/<code>")
 def fetch_pokefruit(code):
     try:
