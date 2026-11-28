@@ -9,7 +9,12 @@ DATA_FILE = Path(__file__).resolve().parent / "data.json"
 
 def load_database():
     with DATA_FILE.open("r", encoding="utf-8") as file:
-        return json.load(file)
+        data = json.load(file)
+
+    if not isinstance(data, list):
+        raise ValueError("O arquivo data.json precisa conter uma lista.")
+
+    return data
 
 
 @app.get("/")
@@ -21,15 +26,15 @@ def index():
 def fetch_pokefruit(code):
     try:
         pokefruits = load_database()
-    except (OSError, json.JSONDecodeError):
+    except (OSError, json.JSONDecodeError, ValueError):
         return jsonify({"error": "Não foi possível carregar o banco de dados."}), 500
 
     for pokefruit in pokefruits:
-        if pokefruit.get("code") == code:
+        if isinstance(pokefruit, dict) and pokefruit.get("code") == code:
             return jsonify(pokefruit), 200
 
     return jsonify({"error": "Pokefruit não encontrada."}), 404
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=False)

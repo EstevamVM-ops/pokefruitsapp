@@ -60,11 +60,15 @@ O servidor deve retornar os dados da Pokefruit em JSON. Um código inexistente r
 
 ## 3. Executar o aplicativo
 
-Na pasta principal do repositório:
+Com o ambiente virtual do aplicativo ativado, volte para a pasta principal do repositório e execute:
 
 ```bash
-python src/main.py
+flet run --web src/main.py
 ```
+
+O aplicativo será aberto no navegador. **Esse modo é importante para testar a câmera no Windows**, pois o controle `flet-camera` não oferece suporte ao aplicativo desktop nativo do Windows. A câmera é compatível com navegador, Android e iOS.
+
+Quando o navegador pedir permissão para usar a câmera, permita o acesso.
 
 O aplicativo usa por padrão o servidor em `http://127.0.0.1:5000`.
 
@@ -76,6 +80,24 @@ No Windows PowerShell, por exemplo:
 $env:POKEFRUIT_API_URL="http://192.168.0.10:5000"
 ```
 
-## Observação
+## 4. Fluxo de funcionamento
 
-A leitura pela câmera depende do suporte do navegador/dispositivo e precisa ser testada no ambiente de execução. O servidor e o aplicativo devem estar na mesma rede quando forem executados em computadores diferentes.
+1. Inicie o PokefruitServer.
+2. Abra o PokefruitApp no navegador.
+3. Clique em **Ler** e permita o acesso à câmera.
+4. Aponte a câmera para o QR Code de uma Pokefruit cadastrada.
+5. Se a câmera não funcionar, use o campo **Código do Pokefruit** e informe o código de teste abaixo.
+6. O aplicativo consulta `GET /fetch/<code>` no servidor.
+7. Após receber os dados, salva a Pokefruit no banco SQLite local e abre a tela de detalhes.
+
+Código da Pokefruit de teste:
+
+```text
+233cc9cdf6fb4cfc48cc78a4bdc907d76
+```
+
+## Observações
+
+- O servidor e o aplicativo devem estar na mesma rede quando forem executados em computadores diferentes.
+- O endereço `127.0.0.1` funciona quando o aplicativo e o servidor estão no mesmo computador.
+- A leitura da câmera ainda precisa ser testada no navegador/dispositivo usado na apresentação.
