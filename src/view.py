@@ -21,13 +21,13 @@ def create_home_view(page, open_details):
     manual_button = ft.Button("Consultar código")
     state = {"running": False, "ready": False}
 
-    async def lookup_code(code):
+    async def lookup_code(code, from_camera=False):
         if not code:
             status.value = "Informe ou leia um código válido."
             page.update()
             return
 
-        if state["running"]:
+        if state["running"] and not from_camera:
             return
 
         state["running"] = True
@@ -86,7 +86,7 @@ def create_home_view(page, open_details):
             status.value = "Procurando QR Code..."
             page.update()
 
-            while True:
+            while state["running"]:
                 raw = await camera.take_picture()
                 if raw:
                     image = cv2.imdecode(
@@ -98,8 +98,7 @@ def create_home_view(page, open_details):
                         if code:
                             status.value = "Código encontrado!"
                             page.update()
-                            state["running"] = False
-                            await lookup_code(code)
+                            await lookup_code(code, from_camera=True)
                             return
 
                 await asyncio.sleep(0.5)
