@@ -36,6 +36,12 @@ class PokefruitServerTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("message", response.get_json())
 
+    def test_list_pokefruits(self):
+        response = self.client.get("/pokefruits")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.get_json(), self.data)
+
     def test_fetch_existing_pokefruit(self):
         response = self.client.get("/fetch/abc123")
 
@@ -51,6 +57,13 @@ class PokefruitServerTests(unittest.TestCase):
         self.data_file.write_text('{"not": "a list"}', encoding="utf-8")
 
         response = self.client.get("/fetch/abc123")
+
+        self.assertEqual(response.status_code, 500)
+
+    def test_list_invalid_database_returns_500(self):
+        self.data_file.write_text('{"not": "a list"}', encoding="utf-8")
+
+        response = self.client.get("/pokefruits")
 
         self.assertEqual(response.status_code, 500)
 
