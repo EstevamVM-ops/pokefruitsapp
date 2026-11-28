@@ -119,10 +119,8 @@ def create_home_view(page, open_details):
 
     def stop_reading(e):
         state["running"] = False
-        status.value = "Leitura cancelada."
+        status.value = "Cancelando leitura..."
         stop_button.disabled = True
-        button.disabled = False
-        manual_button.disabled = False
         page.update()
 
     async def consult_manual_code(e):
