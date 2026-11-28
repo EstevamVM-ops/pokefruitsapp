@@ -86,8 +86,15 @@ $env:POKEFRUIT_API_URL="http://192.168.0.10:5000"
 2. Abra o PokefruitApp no navegador.
 3. Clique em **Ler** e permita o acesso à câmera.
 4. Aponte a câmera para o QR Code de uma Pokefruit cadastrada.
-5. O aplicativo consulta `GET /fetch/<code>` no servidor.
-6. Após receber os dados, salva a Pokefruit no banco SQLite local e abre a tela de detalhes.
+5. Se a câmera não funcionar, use o campo **Código do Pokefruit** e informe o código de teste abaixo.
+6. O aplicativo consulta `GET /fetch/<code>` no servidor.
+7. Após receber os dados, salva a Pokefruit no banco SQLite local e abre a tela de detalhes.
+
+Código da Pokefruit de teste:
+
+```text
+233cc9cdf6fb4cfc48cc78a4bdc907d76
+```
 
 ## Observações
 
