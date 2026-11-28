@@ -19,6 +19,7 @@ def create_home_view(page, open_details):
         width=320,
     )
     manual_button = ft.Button("Consultar código")
+    stop_button = ft.Button("Parar leitura", disabled=True)
     state = {"running": False, "ready": False}
 
     async def lookup_code(code, from_camera=False):
@@ -33,6 +34,7 @@ def create_home_view(page, open_details):
         state["running"] = True
         button.disabled = True
         manual_button.disabled = True
+        stop_button.disabled = True
         status.value = "Consultando PokefruitServer..."
         page.update()
 
@@ -48,6 +50,7 @@ def create_home_view(page, open_details):
             state["running"] = False
             button.disabled = False
             manual_button.disabled = False
+            stop_button.disabled = True
             page.update()
 
     async def read_code(e):
@@ -57,6 +60,7 @@ def create_home_view(page, open_details):
         state["running"] = True
         button.disabled = True
         manual_button.disabled = True
+        stop_button.disabled = False
         status.value = "Iniciando a câmera..."
         page.update()
 
@@ -110,13 +114,23 @@ def create_home_view(page, open_details):
             state["running"] = False
             button.disabled = False
             manual_button.disabled = False
+            stop_button.disabled = True
             page.update()
+
+    def stop_reading(e):
+        state["running"] = False
+        status.value = "Leitura cancelada."
+        stop_button.disabled = True
+        button.disabled = False
+        manual_button.disabled = False
+        page.update()
 
     async def consult_manual_code(e):
         await lookup_code((code_input.value or "").strip())
 
     button.on_click = read_code
     manual_button.on_click = consult_manual_code
+    stop_button.on_click = stop_reading
 
     return ft.View(
         route="/",
@@ -131,6 +145,7 @@ def create_home_view(page, open_details):
                     ),
                     ft.Container(content=camera, height=320, expand=True),
                     button,
+                    stop_button,
                     status,
                     ft.Divider(),
                     ft.Text("Ou consulte pelo código:"),
