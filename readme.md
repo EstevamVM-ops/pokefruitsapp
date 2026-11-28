@@ -101,6 +101,25 @@ Código da Pokefruit de teste:
 233cc9cdf6fb4cfc48cc78a4bdc907d76
 ```
 
+## 5. Executar os testes
+
+O projeto possui testes automatizados para o modelo de dados, o banco SQLite e as rotas do PokefruitServer.
+
+Na pasta principal, instale as dependências necessárias aos testes:
+
+```bash
+pip install requests "Flask>=3.0,<4"
+```
+
+No Windows PowerShell:
+
+```powershell
+$env:PYTHONPATH="src"
+python -m unittest discover -s tests -v
+```
+
+Também há uma rotina no GitHub Actions que executa os testes e verifica a sintaxe do Python a cada atualização da branch `main` ou abertura de Pull Request.
+
 ## Observações
 
 - O servidor e o aplicativo devem estar na mesma rede quando forem executados em computadores diferentes.
